@@ -42,3 +42,26 @@ createUnitTest({
     }
   `,
 })
+
+createUnitTest({
+  name: 'numeric ratios, SVG properties and intrinsic sizes use the correct units',
+  test: styled('div', {
+    aspectRatio: 1.5,
+    fillOpacity: 0.5,
+    strokeOpacity: 0.25,
+    stopOpacity: 0.8,
+    strokeMiterlimit: 5,
+    containIntrinsicHeight: 300,
+  }),
+  expect: <div className="numeric-units" />,
+  css: css`
+    .numeric-units {
+      aspect-ratio: 1.5;
+      fill-opacity: 0.5;
+      stroke-opacity: 0.25;
+      stop-opacity: 0.8;
+      stroke-miterlimit: 5;
+      contain-intrinsic-height: 300px;
+    }
+  `,
+})
