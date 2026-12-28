@@ -87,6 +87,23 @@ describe('createStyles', () => {
     )
   })
 
+  it('keeps ratios and SVG numbers unitless but adds px to intrinsic lengths', () => {
+    const result = createStyles({
+      body: {
+        aspectRatio: 1.5,
+        fillOpacity: 0.5,
+        strokeOpacity: 0.25,
+        stopOpacity: 0.8,
+        strokeMiterlimit: 4,
+        containIntrinsicHeight: 300,
+        containIntrinsicWidth: 200,
+      },
+    })
+    expect(result).toBe(
+      'body{aspect-ratio:1.5;fill-opacity:0.5;stroke-opacity:0.25;stop-opacity:0.8;stroke-miterlimit:4;contain-intrinsic-height:300px;contain-intrinsic-width:200px;}'
+    )
+  })
+
   it('should handle unitless properties correctly', () => {
     const result = createStyles({
       body: {
